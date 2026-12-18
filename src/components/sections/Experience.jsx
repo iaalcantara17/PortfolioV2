@@ -11,7 +11,7 @@ const tagPill = { Tech: 'pill-purple', Leadership: 'pill-blue', Operations: 'pil
 // role's master bullets as one paragraph, kept short enough that all 5 fit one screen.
 const roles = [
   {
-    title: 'Geek Squad Agent',
+    title: 'Geek Squad Consultation Agent',
     company: 'Best Buy',
     location: 'Secaucus, NJ',
     period: 'Nov 2026 to Present',
@@ -56,8 +56,8 @@ const roles = [
     tag: 'Tech',
     desc: (
       <>
-        Designed and shipped a lossless consecutive-duplicate compression algorithm for the BlackMirror metrics pipeline (Java, XML), cutting export payloads by an average of 38 GB a day and up to{' '}
-        <strong style={{ color: 'var(--color-ink)', fontWeight: 500 }}>60 GB a day</strong> across 3 air-gapped regions. Instrumented 13 custom CloudWatch metrics, built a matching decompressor, wrote 30+ JUnit tests for round-trip correctness, and published a cross-region dashboard.
+        Built{' '}
+        <strong style={{ color: 'var(--color-ink)', fontWeight: 500 }}>lossless compression</strong> for repeated metric values moving between isolated cloud regions and the main metrics pipeline, in Java. Wrote the matching decompressor, error handling, and dozens of unit tests, and used Amazon Q Developer to get up to speed on the codebase. Started with custom CloudWatch metrics and a dashboard to measure how much of the data repeated before designing it.
       </>
     ),
   },
