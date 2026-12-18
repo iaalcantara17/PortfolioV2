@@ -33,7 +33,7 @@ const NARROW_NAME = '(max-width: 600px)'
 const SUBTEXT_CHARS = [
   ...'Builder. '.split('').map(ch => ({ ch })),
   ...'AWS intern alum.'.split('').map(ch => ({ ch, style: { fontWeight: '500', color: 'var(--color-ink)' } })),
-  ...' NJIT Computer Science.'.split('').map(ch => ({ ch })),
+  ...' NJIT CS.'.split('').map(ch => ({ ch })),
   { ch: '', isBR: true },
   ...'Bilingual.'.split('').map(ch => ({ ch })),
 ]
