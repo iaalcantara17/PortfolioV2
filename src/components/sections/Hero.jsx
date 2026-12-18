@@ -32,7 +32,7 @@ const NARROW_NAME = '(max-width: 600px)'
 
 const SUBTEXT_CHARS = [
   ...'Builder. '.split('').map(ch => ({ ch })),
-  ...'AWS alum.'.split('').map(ch => ({ ch, style: { fontWeight: '500', color: 'var(--color-ink)' } })),
+  ...'AWS intern alum.'.split('').map(ch => ({ ch, style: { fontWeight: '500', color: 'var(--color-ink)' } })),
   ...' NJIT Computer Science.'.split('').map(ch => ({ ch })),
   { ch: '', isBR: true },
   ...'Bilingual.'.split('').map(ch => ({ ch })),
@@ -524,7 +524,7 @@ export default function Hero({ isVisible }) {
       >
         {/* Gold marks what's ahead (where Israel is open to work), purple what's already true */}
         {[
-          { text: 'Based in North Jersey, open to NYC metro', color: 'var(--color-gold)' },
+          { text: 'North Jersey, open to NYC metro', color: 'var(--color-gold)' },
           { text: 'Bilingual EN / ES', color: 'var(--color-purple)' },
         ].map(({ text, color }, i) => (
           <div
