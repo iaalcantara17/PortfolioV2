@@ -32,8 +32,8 @@ const NARROW_NAME = '(max-width: 600px)'
 
 const SUBTEXT_CHARS = [
   ...'Builder. '.split('').map(ch => ({ ch })),
-  ...'AWS alum.'.split('').map(ch => ({ ch, style: { fontWeight: '500', color: 'var(--color-ink)' } })),
-  ...' NJIT Computer Science.'.split('').map(ch => ({ ch })),
+  ...'AWS intern alum.'.split('').map(ch => ({ ch, style: { fontWeight: '500', color: 'var(--color-ink)' } })),
+  ...' NJIT CS.'.split('').map(ch => ({ ch })),
   { ch: '', isBR: true },
   ...'Bilingual.'.split('').map(ch => ({ ch })),
 ]
@@ -483,7 +483,7 @@ export default function Hero({ isVisible }) {
           <div ref={statsRef} style={{ width: '100%', maxWidth: 420, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, border: '0.5px solid var(--color-line)', borderRadius: 4 }}>
             {[
               { num: '12', suffix: 'W', label: 'AWS Internship' },
-              { num: '6', suffix: '+', label: 'Projects shipped' },
+              { num: '6', suffix: '+', label: 'Projects built' },
             ].map((item, i) => (
               <div
                 key={item.label}
@@ -522,9 +522,9 @@ export default function Hero({ isVisible }) {
           gridTemplateColumns: '1fr 1fr',
         }}
       >
-        {/* Gold marks what's ahead (relocation), purple what's already true */}
+        {/* Gold marks what's ahead (where Israel is open to work), purple what's already true */}
         {[
-          { text: 'Open to relocation', color: 'var(--color-gold)' },
+          { text: 'North Jersey, open to NYC metro', color: 'var(--color-gold)' },
           { text: 'Bilingual EN / ES', color: 'var(--color-purple)' },
         ].map(({ text, color }, i) => (
           <div

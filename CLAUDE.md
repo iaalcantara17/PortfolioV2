@@ -316,6 +316,14 @@ its reduced-motion gating unchanged:
   (degree, cum laude, finished internship, etc.) uses purple instead.
   Don't reassign gold to a different meaning without approval.
 - The About bio, the pull quote, and approved section headings.
+  Paragraphs 1 and 4 of the bio were changed with Israel's approval in
+  Dec 2026 and are locked as they now read, verbatim.
+  Paragraph 1 is "I'm a CS grad from NJIT, an AWS intern alum, and an
+  MBA student at Montclair State. But that's the resume talking. I care
+  about the details, in my code and in how I dress and show up. It's
+  always been that way."
+  Paragraph 4 is "I'm still figuring a lot out, but I know who I am."
+  Paragraphs 2 and 3 and the pull quote are unchanged.
 - The quote rotation list in src/data/quotes.js, including the 14
   quotes added in the Oct 2026 redesign pass — verbatim, punctuation
   included. No new additions without going through the sourcing/
