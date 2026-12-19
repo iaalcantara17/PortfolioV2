@@ -164,6 +164,23 @@ One line per merged PR. #17 and #18 were closed without merging.
   terracotta (--color-rust, .pill-rust), each with its own dark-theme 
   text color. The Hero's availability line has a comma where its em 
   dash was.
+- #65: a Case study button after Certificate on the LinkdUp card, 
+  opening components/CaseStudyDialog.jsx: the approved case study and 
+  a four-step diagram of the group vote. It's modeled on the Lightbox 
+  (focus on Close and back to the button, Tab trapped, the page inert 
+  and scroll-locked, Escape and the backdrop close), without 
+  framer-motion, and mounted outside the tilted card (Projects.jsx). 
+  Its styles are in index.css: full screen below 600px, a short fade 
+  and rise, none under reduced motion. The panel carries 
+  data-lenis-prevent, so the mouse wheel scrolls it while Lenis is 
+  stopped, and one line in useScrollLock.js lets scroll keys through 
+  inside [data-lenis-prevent], so the keyboard scrolls it too. 
+  print.css's comment lists Case study with the buttons it hides, and 
+  e2e/smoke.spec.js covers it. The dialog's text is approved copy and 
+  stays verbatim. It opens only from its button, never from a click 
+  on the card.
+- #66: the case study's third paragraph updated with the team's 
+  credits: each teammate's role, and Luis Duarte as project manager.
 
 ## Accessibility status
 
