@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import LazyLightbox from '../LazyLightbox'
+import CaseStudyDialog from '../CaseStudyDialog'
 import HoverPreview from '../HoverPreview'
 import { photoByName } from '../../data/photos'
 import { entranceStart, entranceEnd } from '../../utils/motion'
@@ -153,6 +154,7 @@ export default function Projects({ isVisible }) {
   // cycling while the preview hides over a button, and starts again from the first
   // screen only once the pointer leaves the card.
   const [screensActive, setScreensActive] = useState(false)
+  const [caseStudyOpen, setCaseStudyOpen] = useState(false)
 
   // The screens preview follows a mouse over the card, but not over its buttons and
   // links, which have their own (the certificate's) or none
@@ -305,7 +307,7 @@ export default function Projects({ isVisible }) {
               ))}
             </div>
 
-            {/* Wraps on narrow screens, where the four don't fit on one line */}
+            {/* Wraps on narrow screens, where the five don't fit on one line */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <a
                 href="https://linkdup.app"
@@ -390,6 +392,29 @@ export default function Projects({ isVisible }) {
                 }}
               >
                 Certificate
+              </button>
+              <button
+                type="button"
+                aria-label="Read the case study: LinkdUp"
+                aria-haspopup="dialog"
+                onClick={(e) => {
+                  resetTilt(cardOf(e))
+                  setCaseStudyOpen(true)
+                }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '8px 16px',
+                  border: '0.5px solid var(--color-feature-outline)',
+                  borderRadius: 4,
+                  fontSize: 11,
+                  color: 'var(--color-feature-soft)',
+                  letterSpacing: '0.06em',
+                  fontFamily: 'var(--font-sans)',
+                }}
+              >
+                Case study
               </button>
             </div>
 
@@ -541,6 +566,8 @@ export default function Projects({ isVisible }) {
         onClose={() => setLightbox((l) => ({ ...l, index: null }))}
         onNavigate={(index) => setLightbox((l) => ({ ...l, index }))}
       />
+      {/* Outside the card: its tilt transform would make it the frame of a fixed child */}
+      <CaseStudyDialog open={caseStudyOpen} onClose={() => setCaseStudyOpen(false)} />
     </section>
   )
 }

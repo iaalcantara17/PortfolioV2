@@ -289,6 +289,87 @@ test.describe('LinkdUp screenshots', () => {
   })
 })
 
+test.describe('LinkdUp case study', () => {
+  const button = (page) => page.locator('.featured-card').getByRole('button', { name: 'Read the case study: LinkdUp' })
+  const dialog = (page) => page.getByRole('dialog', { name: 'LinkdUp' })
+
+  // Opened with the keyboard, so the button holds focus in every browser (Safari
+  // doesn't focus a clicked button)
+  async function open(page) {
+    await page.goto('/#projects')
+    await button(page).focus()
+    await page.keyboard.press('Enter')
+    await expect(dialog(page)).toBeVisible()
+  }
+
+  test('opens from its button with focus on Close and the page behind inert', async ({ page }) => {
+    await open(page)
+    await expect(dialog(page).getByRole('heading', { name: 'LinkdUp' })).toBeVisible()
+    await expect(dialog(page).getByRole('button', { name: 'Close' })).toBeFocused()
+    expect(await page.locator('.featured-card').evaluate((el) => el.closest('[inert]') !== null)).toBe(true)
+    await expect(dialog(page).getByRole('list', { name: 'How group voting works' }).getByRole('listitem')).toHaveCount(4)
+  })
+
+  test('keeps Tab and Shift+Tab inside', async ({ page }) => {
+    await open(page)
+    for (const key of ['Tab', 'Tab', 'Shift+Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key)
+      expect(await dialog(page).evaluate((el) => el.contains(document.activeElement))).toBe(true)
+    }
+  })
+
+  test('closes with Escape and returns focus to the button, the page no longer inert', async ({ page }) => {
+    await open(page)
+    await page.keyboard.press('Escape')
+    await expect(dialog(page)).toHaveCount(0)
+    await expect(button(page)).toBeFocused()
+    expect(await page.locator('.featured-card').evaluate((el) => el.closest('[inert]') !== null)).toBe(false)
+  })
+
+  test('closes with Close and on a backdrop click', async ({ page }) => {
+    await open(page)
+    await dialog(page).getByRole('button', { name: 'Close' }).click()
+    await expect(dialog(page)).toHaveCount(0)
+    await button(page).focus()
+    await page.keyboard.press('Enter')
+    // The bottom-left corner: backdrop, clear of the centered panel
+    const viewport = page.viewportSize()
+    await page.mouse.click(10, viewport.height - 10)
+    await expect(dialog(page)).toHaveCount(0)
+  })
+
+  // The panel scrolls itself (the page is locked behind it), by wheel and by keys, and
+  // the page scrolls again once it's closed
+  test('the wheel and scroll keys move the panel, and the page scrolls after it closes', async ({ page }) => {
+    await open(page)
+    const scroller = page.locator('.page-scroller')
+    const pageTop = await scroller.evaluate((el) => el.scrollTop)
+    const panel = page.locator('.case-study-panel')
+    const box = await panel.boundingBox()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.wheel(0, 400)
+    await expect.poll(() => panel.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+    await panel.evaluate((el) => { el.scrollTop = 0 })
+    await page.keyboard.press('PageDown')
+    await expect.poll(() => panel.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+    expect(await scroller.evaluate((el) => el.scrollTop)).toBe(pageTop)
+
+    await page.keyboard.press('Escape')
+    await expect(dialog(page)).toHaveCount(0)
+    await page.mouse.wheel(0, 400)
+    await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(pageTop)
+  })
+
+  test('under reduced motion, opens and closes without the fade', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await open(page)
+    expect(await page.locator('.case-study').evaluate((el) => getComputedStyle(el).animationName)).toBe('none')
+    await page.keyboard.press('Escape')
+    // Gone in the same commit, with no closing fade left on the page
+    expect(await page.locator('.case-study').count()).toBe(0)
+  })
+})
+
 test.describe('hero email button', () => {
   // Copies the address, like the Contact row. Clipboard permissions can only be
   // granted in Chromium.
