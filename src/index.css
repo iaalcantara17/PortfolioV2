@@ -1343,6 +1343,229 @@ nav.site-nav.scrolled {
   }
 }
 
+/* LinkdUp case study (CaseStudyDialog.jsx): a page panel on a paper haze, in the page
+   tokens (not the card's feature tokens), so it follows the page theme. A short fade
+   and rise in and out (none under reduced motion, below). Below 600px it fills the
+   screen. The panel itself scrolls, with its eyebrow and Close pinned at the top. */
+@keyframes caseStudyIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes caseStudyOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes caseStudyRise {
+  from { transform: translateY(8px); }
+  to { transform: none; }
+}
+@keyframes caseStudySink {
+  from { transform: none; }
+  to { transform: translateY(8px); }
+}
+
+.case-study {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-paper-a72);
+  animation: caseStudyIn 0.2s ease-out both;
+}
+/* Fading out: clicks already go to the page underneath */
+.case-study.is-closing {
+  animation-name: caseStudyOut;
+  pointer-events: none;
+}
+
+.case-study-panel {
+  width: 100%;
+  max-width: 640px;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 40px 40px;
+  background: var(--color-paper);
+  border: 0.5px solid var(--color-line);
+  border-radius: 4px;
+  animation: caseStudyRise 0.2s ease-out both;
+}
+.case-study.is-closing .case-study-panel {
+  animation-name: caseStudySink;
+}
+
+.case-study-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 12px;
+  background: var(--color-paper);
+}
+
+.case-study-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.5px solid var(--color-line);
+  border-radius: 50%;
+  color: var(--color-ink);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.case-study-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--color-ink);
+  margin-bottom: 20px;
+}
+
+/* About's bio paragraphs, at the card descriptions' line height */
+.case-study-para {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--color-muted);
+}
+.case-study-para + .case-study-para {
+  margin-top: 16px;
+}
+
+/* The voting diagram: four steps in a row, a purple arrow in each gap. The loop bar
+   starts where step 3 does: with four equal columns and 24px gaps, that's 50% + 12px. */
+.case-study-diagram {
+  margin: 28px 0;
+}
+
+.case-study-steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 24px;
+  row-gap: 8px;
+}
+/* subgrid: the four cards share one height, with step 2's caption on the row below */
+.case-study-step {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.case-study-step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 12px;
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-line);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+/* .pill-purple's colors: white on --color-purple would miss AA */
+.case-study-step-num {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-purple-a12);
+  border: 0.5px solid var(--color-purple-a30);
+  color: var(--color-purple-deep);
+  font-size: 11px;
+}
+
+.case-study-arrow {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  width: 16px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  color: var(--color-purple);
+}
+
+.case-study-caption {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.case-study-loop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0 calc(50% + 12px);
+  padding: 8px 12px;
+  background: var(--color-surface);
+  border: 0.5px solid var(--color-line);
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+.case-study-loop svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--color-purple);
+}
+
+/* Phones: the panel fills the screen, and the steps stack with downward arrows,
+   each in the 28px gap under its step (below step 2's caption) */
+@media (max-width: 599px) {
+  .case-study {
+    padding: 0;
+  }
+  .case-study-panel {
+    max-width: none;
+    height: 100%;
+    padding: 0 24px 32px;
+    border: none;
+    border-radius: 0;
+  }
+  .case-study-steps {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 28px;
+  }
+  .case-study-step {
+    display: block;
+    grid-row: auto;
+    position: relative;
+  }
+  .case-study-step-card {
+    position: static;
+  }
+  .case-study-caption {
+    margin-top: 8px;
+  }
+  .case-study-arrow {
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .case-study-loop {
+    margin-left: 0;
+  }
+}
+
 /* Reduced motion — entrances already fade without moving (utils/motion.js). Here:
    the mobile menu only fades, no hover tilt, the theme toggle's sun and moon
    swap without the morph, and the menu toggle's bars switch to the X without it.
@@ -1374,5 +1597,10 @@ nav.site-nav.scrolled {
   /* A cycling hover preview swaps its images without the cross-fade */
   .card-hover-preview > span {
     transition: none;
+  }
+  /* The case study opens and closes at once (CaseStudyDialog skips the fade's end) */
+  .case-study,
+  .case-study-panel {
+    animation: none;
   }
 }

@@ -14,6 +14,8 @@ const blockScrollKeys = (e) => {
   if (!SCROLL_KEYS.has(e.key)) return
   // Space still activates a focused button or link
   if (e.key === ' ' && e.target.closest?.('button, a')) return
+  // A modal that scrolls itself (the case study) keeps its scroll keys
+  if (e.target.closest?.('[data-lenis-prevent]')) return
   e.preventDefault()
 }
 
